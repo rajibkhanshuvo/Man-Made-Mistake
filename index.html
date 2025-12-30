@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I’m Sorry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:radial-gradient(circle at bottom,#0d1b2a,#000814);
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* CENTER BOX */
+.main-box{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+    position:relative;
+    z-index:5;
+}
+
+/* CONTENT */
+.container{
+    max-width:600px;
+    padding:30px 20px;
+}
+
+/* TYPING */
+#typeName{
+    font-size:clamp(2rem,5vw,2.8rem);
+    font-weight:700;
+}
+.cursor{
+    display:inline-block;
+    width:3px;
+    height:32px;
+    background:#fff;
+    animation:blink 1s infinite;
+    margin-left:5px;
+}
+@keyframes blink{50%{opacity:0;}}
+
+/* MESSAGE */
+.message{
+    margin-top:25px;
+    font-size:clamp(1rem,2.5vw,1.15rem);
+    line-height:1.8;
+    animation:fadeUp 2s ease;
+}
+
+/* BUTTONS */
+.action-btn{
+    margin:12px;
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    font-size:1rem;
+    transition:.3s;
+}
+.okay{
+    background:#ff4d6d;
+    color:#fff;
+}
+.talk{
+    background:#ffffff;
+    color:#333;
+}
+.action-btn:hover{
+    transform:scale(1.08);
+}
+
+/* STARS */
+.star{
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+    opacity:.7;
+    animation:starFall linear infinite;
+}
+@keyframes starFall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+/* FALLING LOVE */
+.fall{
+    position:absolute;
+    font-size:18px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);opacity:1;}
+    to{transform:translateY(110vh);opacity:0;}
+}
+
+/* FADE */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-box">
+<div class="container">
+
+<h1>
+<span id="typeName"></span><span class="cursor"></span>
+</h1>
+
+<div class="message">
+<p> 
+আমি জানি আমি ভুল করেছি,
+আমি জানি আমি তোমাকে কষ্ট দিয়েছি কিন্তু,<br><br>
+            জাপানিরা জানো কেমন করে—
+যদি একটি পাত্র ভাঙে, তারা সেটি ফেলে দেয় না।
+ভাঙা রেখাগুলোকে সোনার ছোঁয়ায় জোড়া লাগায়,
+ভাঙার দাগগুলোই হয়ে ওঠে তার সৌন্দর্যের আলো।
+আগের চেয়ে সুন্দর, আগের চেয়ে দামি,
+ভাঙার মধ্যেও খুঁজে পায় নতুন জীবন ও আলো। 
+</p>
+<p>
+আমার ইচ্ছা করে তোমাকে কষ্ট দেইনি. আমার ভুলে যদি তোমার চোখে পানি এসে থাকে 
+</p>
+<p><strong>Please I am really Sorry.</strong></p>
+<p>
+যদি তুমি একটু সময় দাও, আমি সব ঠিক করার চেষ্টা করবো.<br>  
+<br>Sorry… 💔
+</p>
+</div>
+
+<div class="mt-4">
+<button class="action-btn okay"  onclick="okayClick()"> It’s okay ❤️</button>
+<button class="action-btn talk"  onclick="talkClick()">Let’s talk 💬</button>
+</div>
+
+</div>
+</div>
+
+<!-- AUDIO (AUTOPLAY MUTED) -->
+<audio id="bgMusic" autoplay="autoplay" loop muted>
+    <source src="Pian Music (Copyright Free) - @ScottBuckley.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* NAME TYPE */
+const nameText = "Nondini,";
+let i = 0;
+(function typeEffect(){
+    if(i < nameText.length){
+        document.getElementById("typeName").innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeEffect,120);
+    }
+})();
+
+/* UNMUTE ON FIRST INTERACTION */
+    const music = document.getElementById("bgMusic");
+function enableSound(){
+    music.muted = false;
+    music.play();
+    document.removeEventListener("click", enableSound);
+    document.removeEventListener("touchstart", enableSound);
+}
+document.addEventListener("click", enableSound);
+document.addEventListener("touchstart", enableSound);
+
+/* STARS FROM TOP */
+function createStar(){
+    const star = document.createElement("div");
+    star.className = "star";
+    const size = Math.random()*2+1;
+    star.style.width = size+"px";
+    star.style.height = size+"px";
+    star.style.left = Math.random()*100+"vw";
+    star.style.top = "-10vh";
+    star.style.animationDuration = (6+Math.random()*6)+"s";
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),12000);
+}
+setInterval(createStar,200);
+
+/* FALLING LOVE FROM TOP */
+const icons = ["❤️","💖","💕","💘","✨"];
+function createFall(){
+    const el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = Math.random()*100+"vw";
+    el.style.top = "-10vh";
+    el.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+}
+setInterval(createFall,350);
+
+
+
+/* BUTTON ACTION */
+function okayClick(){
+    alert("Thank you for understanding…Pakhiiiii! 💖");
+}
+function talkClick(){
+    alert("I’m always here to talk My Nondini💬");
+}
+
+
+</script>
+
+</body>
+</html>
